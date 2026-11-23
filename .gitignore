@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+
+reports/
+screenshots/
+traces/
+videos/
+
+test-results/
+playwright-report/
+
+*.log

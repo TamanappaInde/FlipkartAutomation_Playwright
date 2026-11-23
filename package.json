@@ -1,0 +1,27 @@
+{
+  "name": "flipkartautomation_playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:launch": "cucumber-js --tags \"@launch\"",
+    "test:smoke": "cucumber-js --tags \"@smoke\"",
+    "test:dry": "cucumber-js --dry-run",
+    "typecheck": "tsc --noEmit",
+    "clean": "powershell -Command \"Remove-Item reports/*,screenshots/*,traces/* -Recurse -Force -ErrorAction SilentlyContinue\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
