@@ -2,15 +2,15 @@ import {
   IWorldOptions,
   setWorldConstructor,
   World
-} from '@cucumber/cucumber';
+} from '@cucumber/cucumber'
 
 import {
   Browser,
   BrowserContext,
   Page
-} from '@playwright/test';
+} from '@playwright/test'
 
-import { HomePage } from '../pages/HomePage';
+import { HomePage } from '../pages/HomePage'
 
 export class CustomWorld extends World {
   browser!: Browser;
@@ -22,5 +22,4 @@ export class CustomWorld extends World {
     super(options);
   }
 }
-
-setWorldConstructor(CustomWorld);
+setWorldConstructor(CustomWorld)
