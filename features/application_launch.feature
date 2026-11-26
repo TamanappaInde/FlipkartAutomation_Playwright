@@ -19,6 +19,16 @@ Feature: Flipkart application launch
   And I submit the search
   Then the search results should be displayed
 
+  @products
+  Scenario: Validate search results and select a mobile
+    Given I launch the Flipkart application
+    When I click on the search box
+    And I enter "mobiles under 50000" in the search box
+    And I submit the search
+    Then mobile products should be displayed
+    When I select the first product
+
+
   
 
 

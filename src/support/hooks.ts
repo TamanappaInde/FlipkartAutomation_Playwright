@@ -1,6 +1,7 @@
 import { After, Before, Status, setDefaultTimeout } from "@cucumber/cucumber";
 import { chromium, firefox, webkit } from "@playwright/test";
 import { HomePage } from "../pages/HomePage";
+import { SearchResultsPage } from "../pages/SearchResultsPage";
 import { env } from "../config/env";
 import { CustomWorld } from "./world";
 import { fail } from "node:assert";
@@ -43,6 +44,7 @@ Before(async function (this: CustomWorld) {
     );
 
     this.homePage = new HomePage(this.page);
+    this.searchResultsPage = new SearchResultsPage(this.page);
 
 });
 
