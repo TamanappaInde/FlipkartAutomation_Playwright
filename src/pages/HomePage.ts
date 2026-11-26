@@ -22,5 +22,20 @@ export class HomePage extends BasePage {
         await expect(this.page).toHaveURL(/flipkart\.com/i);
         await expect(this.searchBox).toBeVisible();
     }
+
+    async clickonSearchBox(): Promise<void>{
+        await this.searchBox.click();
+    }
+
+    async enterSearchText(searchText: string): Promise<void>{
+        await this.searchBox.fill(searchText);
+    } 
+    async submitSearch(): Promise<void>{
+        await this.searchBox.press('Enter');
+    }
+
+    async verifySearchResults(): Promise<void>{
+        await expect(this.page).toHaveURL(/search/i);
+    }
 }
 

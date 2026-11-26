@@ -1,19 +1,9 @@
-import {
-    After,
-    Before,
-    Status,
-    setDefaultTimeout
-} from '@cucumber/cucumber';
-
-import {
-    chromium,
-    firefox,
-    webkit
-} from '@playwright/test';
-
-import { CustomWorld } from './world';
-import { HomePage } from '../pages/HomePage';
-import { env } from '../config/env';
+import { After, Before, Status, setDefaultTimeout } from "@cucumber/cucumber";
+import { chromium, firefox, webkit } from "@playwright/test";
+import { HomePage } from "../pages/HomePage";
+import { env } from "../config/env";
+import { CustomWorld } from "./world";
+import { fail } from "node:assert";
 
 setDefaultTimeout(60 * 1000);
 
@@ -25,19 +15,18 @@ Before(async function (this: CustomWorld) {
                 slowMo: env.slowMo
             });
             break;
-
         case 'webkit':
             this.browser = await webkit.launch({
                 headless: env.headless,
                 slowMo: env.slowMo
             });
             break;
-
         default:
             this.browser = await chromium.launch({
                 headless: env.headless,
                 slowMo: env.slowMo
             });
+
     }
 
     this.context = await this.browser.newContext({
@@ -48,14 +37,13 @@ Before(async function (this: CustomWorld) {
     });
 
     this.page = await this.context.newPage();
-
     this.page.setDefaultTimeout(env.actionTimeout);
-
     this.page.setDefaultNavigationTimeout(
         env.navigationTimeout
     );
 
     this.homePage = new HomePage(this.page);
+
 });
 
 After(async function (this: CustomWorld, scenario) {
