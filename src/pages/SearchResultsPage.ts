@@ -16,9 +16,27 @@ export class SearchResultsPage extends BasePage {
         await expect(this.productsResults.first()).toBeVisible();
         const productCount = await this.productsResults.count();
         expect(productCount).toBeGreaterThan(0);
+        console.log('Total Product links found: ${productCount}');
     }
 
-    async selectFirstProduct(): Promise<void> {
-        await this.productsResults.first().click();
+    async selectFirstProduct(): Promise<Page> {
+        const firstProduct = this.productsResults.first();
+        await firstProduct.scrollIntoViewIfNeeded();
+        const newPagePromise = this.page.context().waitForEvent('page', {
+            timeout: 5000
+        }).catch(() => null);
+        await firstProduct.click();
+
+        const newPage = await newPagePromise;
+        if (newPage) {
+            await newPage.waitForLoadState(
+                'domcontentloaded'
+            );
+            return newPage;
+        }
+        await this.page.waitForLoadState(
+            'domcontentloaded'
+        );
+        return this.page;
     }
 }

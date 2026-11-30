@@ -29,7 +29,19 @@ Feature: Flipkart application launch
     When I select the first product
 
 
-  
+  @productDetails
+  Scenario: Validate the selected mobile product details
+    Given I launch the Flipkart application
+    When I click on the search box
+    And I enter "mobiles under 50000" in the search box
+    And I submit the search
+    Then mobile products should be displayed
+    When I select the first product
+    Then the product details page should be displayed
+    And the product name should be displayed
+    And the product price should be displayed
+    And the product configuration should be displayed
+    
 
 
 
